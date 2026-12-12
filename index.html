@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ToiletCheck 公共廁所資訊與隱私安全平台的唯讀專題成果封存。"
+    />
+    <title>ToiletCheck｜專題成果封存</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script defer src="assets/vendor/leaflet/leaflet.js"></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ToiletCheck 首頁">
+        <span class="brand-mark" aria-hidden="true">TC</span>
+        <span>ToiletCheck</span>
+      </a>
+      <nav aria-label="主要導覽">
+        <a href="#map-section">公廁快照</a>
+        <a href="#capabilities">專題成果</a>
+        <a href="#architecture">系統架構</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">公共廁所資訊 × 隱私安全</p>
+          <h1>一個以公開資料、人工治理與安全界線打造的專題平台</h1>
+          <p class="hero-lead">
+            ToiletCheck 曾以 Next.js、FastAPI 與 PostgreSQL 完成可部署的 MVP。
+            本頁是零伺服器費用的唯讀成果封存，保留政府公共廁所資料探索與專題設計說明。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#map-section">瀏覽公廁快照</a>
+            <a class="button secondary" href="#capabilities">查看完成項目</a>
+          </div>
+        </div>
+        <aside class="archive-card" aria-label="封存狀態">
+          <span class="status-pill">唯讀封存</span>
+          <h2>不再依賴雲端主機</h2>
+          <p>
+            此版本沒有帳號、登入、投稿、評論、管理後台、圖片上傳或即時資料庫。
+            地圖內容是經過隱私篩選的政府開放資料快照。
+          </p>
+        </aside>
+      </section>
+
+      <section class="snapshot-strip" aria-label="資料快照摘要">
+        <div>
+          <strong id="record-count">—</strong>
+          <span>政府公廁紀錄</span>
+        </div>
+        <div>
+          <strong>FAC_P_07</strong>
+          <span>環境部資料集</span>
+        </div>
+        <div>
+          <strong id="snapshot-date">—</strong>
+          <span>快照日期</span>
+        </div>
+        <div>
+          <strong>0</strong>
+          <span>使用者個資</span>
+        </div>
+      </section>
+
+      <section class="section map-section" id="map-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STATIC DATA EXPLORER</p>
+            <h2>臺灣公共廁所資料快照</h2>
+          </div>
+          <p>
+            縮放到街區層級後，頁面才會載入目前視野的分區資料；不會一次下載或繪製全部標記。
+          </p>
+        </div>
+
+        <div class="explorer-panel">
+          <form class="search-form" id="search-form" role="search">
+            <label for="search-input">搜尋公廁名稱或地址</label>
+            <div class="search-row">
+              <input
+                id="search-input"
+                name="query"
+                type="search"
+                minlength="2"
+                autocomplete="off"
+                placeholder="例如：臺北車站、中山路"
+              />
+              <button type="submit">搜尋快照</button>
+              <button class="ghost-button" id="location-button" type="button">
+                顯示目前位置
+              </button>
+            </div>
+            <p class="helper-text">
+              搜尋索引只在第一次搜尋時下載。定位只存在此瀏覽器頁面記憶體，不會上傳或保存。
+            </p>
+          </form>
+
+          <div id="search-results" class="search-results" hidden></div>
+          <div class="map-status" id="map-status" role="status" aria-live="polite">
+            正在讀取政府公廁快照…
+          </div>
+          <div id="map" aria-label="臺灣公共廁所快照地圖"></div>
+          <p class="map-note">
+            底圖 © OpenStreetMap contributors。OSM 圖磚由瀏覽器直接載入；本頁不提供路線規劃，
+            公廁彈出視窗可交由 Google Maps 開啟座標。
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MVP 1.0</p>
+            <h2>完整做過，而不是只做展示畫面</h2>
+          </div>
+          <p>
+            正式 MVP 曾具備前後端整合、資料治理、權限控制、Production 部署與監控；
+            下列功能現在只作為專題成果紀錄，不代表封存站仍提供操作。
+          </p>
+        </div>
+        <div class="card-grid">
+          <article class="feature-card">
+            <span>01</span>
+            <h3>公廁資料與地圖</h3>
+            <p>FAC_P_07 匯入、搜尋、地圖視野載入、瀏覽器定位與外部導航交接。</p>
+          </article>
+          <article class="feature-card">
+            <span>02</span>
+            <h3>使用者與內容流程</h3>
+            <p>Email／Google 登入、公廁投稿、評論、圖片與個人紀錄管理。</p>
+          </article>
+          <article class="feature-card">
+            <span>03</span>
+            <h3>隱私安全指引</h3>
+            <p>安全文章、Checklist、決策樹與中性安全回報，避免誇大安全判定。</p>
+          </article>
+          <article class="feature-card">
+            <span>04</span>
+            <h3>人工治理後台</h3>
+            <p>公廁、評論、安全回報、使用者與文章管理，後端強制授權與狀態流程。</p>
+          </article>
+          <article class="feature-card">
+            <span>05</span>
+            <h3>Production Operations</h3>
+            <p>HTTPS、容器化部署、健康檢查、資源監控、備份與還原演練。</p>
+          </article>
+          <article class="feature-card">
+            <span>06</span>
+            <h3>ML 輔助研究</h3>
+            <p>僅作人工審核輔助研究，不自動判定偷拍設備，也不宣稱場所安全。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section architecture" id="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ARCHITECTURE</p>
+            <h2>從動態產品到靜態封存</h2>
+          </div>
+        </div>
+        <div class="architecture-grid">
+          <article>
+            <h3>原 MVP 架構</h3>
+            <ol class="flow-list">
+              <li>Next.js Responsive Web / PWA</li>
+              <li>FastAPI REST API</li>
+              <li>SQLAlchemy + PostgreSQL</li>
+              <li>Private Object Storage</li>
+            </ol>
+          </article>
+          <article>
+            <h3>目前封存架構</h3>
+            <ol class="flow-list archive-flow">
+              <li>已審核政府公開資料快照</li>
+              <li>Deterministic privacy-safe exporter</li>
+              <li>分區 JSON + Leaflet</li>
+              <li>GitHub Pages 靜態檔案</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="section boundary-section">
+        <div>
+          <p class="eyebrow">PRIVACY &amp; SAFETY</p>
+          <h2>封存時保留的，比刪掉的更少</h2>
+        </div>
+        <ul class="boundary-list">
+          <li><strong>保留：</strong>政府公廁名稱、地址、座標與公開來源。</li>
+          <li><strong>不保留：</strong>帳號、Email、評論、投稿、安全回報與私人圖片。</li>
+          <li><strong>不提供：</strong>登入、上傳、資料異動、管理操作與 AI 安全結論。</li>
+          <li><strong>不宣稱：</strong>任何場所安全，或不存在偷拍設備。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>ToiletCheck 專題成果封存 · 靜態唯讀版本</p>
+      <p>
+        資料來源：環境部環境管理署
+        <a href="https://data.moenv.gov.tw/dataset/detail/FAC_P_07">「全國公廁建檔資料」（FAC_P_07）</a>，
+        依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>使用；
+        地圖資料 © OpenStreetMap contributors。
+      </p>
+    </footer>
+
+    <noscript>
+      <p class="noscript-message">此唯讀地圖需要 JavaScript；其餘專題內容仍可閱讀。</p>
+    </noscript>
+  </body>
+</html>
